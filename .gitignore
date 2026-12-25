@@ -13,6 +13,36 @@ __pycache__/
 # Jupyter
 .ipynb_checkpoints/
 
+# C build output
+*.o
+*.obj
+*.a
+*.lib
+*.so
+*.so.*
+*.dylib
+*.dll
+*.exe
+*.out
+*.d
+*.gch
+*.dSYM/
+build/
+cmake-build-*/
+CMakeCache.txt
+CMakeFiles/
+
+# Node.js
+node_modules/
+dist/
+coverage/
+.npm/
+.eslintcache
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+
 # Editors
 .vscode/*
 !.vscode/settings.json
