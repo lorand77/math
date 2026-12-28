@@ -43,6 +43,17 @@ Memory is for the whole process, including the language runtime. The 64-bit and 
 
 The `bytearray` also reduces peak memory to about a third.
 
+## Compared with libraries
+
+| Task | Fastest library | Compared with our code in the same language |
+|---|---|---|
+| Primes up to 150,000,000 | primesieve (C) | 40× faster |
+| Factorization up to 5,000,000 | FLINT (C) | 1.3× slower |
+| Divisors up to 2,000,000 | FLINT (C) | 1.2× slower |
+| Factorization of a 19-digit number with two large primes | FLINT (C) | about 8,000× faster |
+
+See [our code compared with SymPy, primesieve and FLINT](libraries/results.md) for all the results, including Python.
+
 ## Conclusions
 
 - **C and Node.js are about 7 to 35 times faster than Python** with the same algorithm.
@@ -51,6 +62,7 @@ The `bytearray` also reduces peak memory to about a third.
 - **32-bit integers make C about 6 to 13% faster** than 64-bit ones, but only work for numbers below 2³² (about 4.3 billion).
 - **Only the primes need much memory,** because the sieve and the list of primes are kept in memory as a whole. The other benchmarks handle one number at a time and discard each result, so most of their memory is the language runtime itself.
 - **Factorization is the better way to find divisors of large numbers,** unless they have large prime factors. For small numbers (up to about 10,000) the direct method is faster in Python.
+- **Libraries pay off for listing primes and for large numbers.** For many small numbers our simple code is just as fast.
 
 ## Setup
 
