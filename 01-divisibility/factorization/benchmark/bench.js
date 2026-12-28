@@ -19,7 +19,7 @@ function primeFactorization(n) {
 }
 
 if (require.main === module) {
-  const N = Number(process.argv[2] ?? 1_000_000);
+  const N = Number(process.argv[2] ?? 5_000_000);
 
   let total = 0;
   const start = performance.now();

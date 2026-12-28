@@ -5,7 +5,7 @@ import sys
 import time
 from pathlib import Path
 
-N = int(sys.argv[1]) if len(sys.argv) > 1 else 100_000_000
+N = int(sys.argv[1]) if len(sys.argv) > 1 else 150_000_000
 name = sys.argv[2] if len(sys.argv) > 2 else "primes"
 
 sys.path.insert(0, str(Path(__file__).parent.parent))

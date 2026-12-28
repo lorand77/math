@@ -5,18 +5,18 @@ Two ways to calculate all the divisors of a number `n`:
 - **Direct:** [divisors.py](../../divisors/divisors.py) tries every number up to √n and collects the ones that divide `n`.
 - **Factorization:** [divisors_factorization.py](../divisors_factorization.py) calculates the prime factorization first, then combines the powers of the primes.
 
-**In short:** factorization is 2 to 3 times faster for all numbers up to 1,000,000 in Python and C, and about equal in Node.js. For a single large number it ranges from no gain to thousands of times faster, depending on the prime factors.
+**In short:** for all numbers up to 2,000,000, factorization is about 3 to 4 times faster in Python and C, and 1.25 times faster in Node.js. For a single large number it ranges from no gain to thousands of times faster, depending on the prime factors.
 
-## All numbers from 1 to 1,000,000
+## All numbers from 1 to 2,000,000
 
 | Version | Direct | Factorization | Speedup |
 |---|---|---|---|
-| C, 32-bit integers | 1.05 s | 0.35 s | 3.0× |
-| C, 64-bit integers | 1.23 s | 0.38 s | 3.2× |
-| Node.js | 1.29 s | 1.25 s | none (within the variation between runs) |
-| Python | 19.38 s | 8.24 s | 2.4× |
+| C, 32-bit integers | 2.90 s | 0.82 s | 3.5× |
+| C, 64-bit integers | 3.35 s | 0.87 s | 3.9× |
+| Node.js | 3.25 s | 2.59 s | 1.25× |
+| Python | 55.48 s | 19.32 s | 2.9× |
 
-Medians of 3 runs. Both methods were measured in the same session, so the direct times can differ slightly from the [earlier results](../../divisors/benchmark/results.md).
+Medians of 3 runs, with both methods measured in the same session. Details: [direct](../../divisors/benchmark/results.md), [factorization](results.md).
 
 ## Smaller ranges, in Python
 
@@ -41,11 +41,11 @@ Medians of 7 runs.
 
 ## Why
 
-- **The search ends earlier.** The direct method always tries every number up to √n. Factorization divides out each prime it finds, so `n` shrinks and the search stops sooner. It also skips the even numbers after 2. For all numbers up to 1,000,000 that is about 90 million loop steps instead of 666 million.
-- **Each step costs more.** There are about 7 times fewer steps, but the total time drops by only 2 to 3 times. Each factorization step does more work, and combining and sorting the divisors takes extra time.
+- **The search ends earlier.** The direct method always tries every number up to √n. Factorization divides out each prime it finds, so `n` shrinks and the search stops sooner. It also skips the even numbers after 2. For all numbers up to 2,000,000 that is about 242 million loop steps instead of 1,885 million.
+- **Each step costs more.** There are about 8 times fewer steps, but in Python and C the time drops by only 3 to 4 times. Each factorization step does more work, and combining and sorting the divisors takes extra time.
 - **Small numbers have little to save.** √n is small, so the extra work costs more than the shorter search saves.
 - **Large primes give no gain.** `n` never shrinks, so factorization also has to search up to √n. It tries half as many numbers, but each step takes about twice as long in Python. A product of two large primes behaves almost the same.
-- **Node.js spends its time on the lists.** Factorization takes only about 0.3 s of the 1.25 s. Sorting takes more than half, which cancels out the shorter search.
+- **Node.js spends its time on the lists.** Factorization takes only about 0.6 s of the 2.59 s. Sorting takes more than half, which cancels out most of the gain from the shorter search.
 
 ## Which one to use
 
@@ -54,4 +54,4 @@ Medians of 7 runs.
 
 ## Setup
 
-Measured on 2026-12-26 in a Linux virtual machine on an AMD Ryzen 5 5600G, with Python 3.12.3, Node.js 24.24.0 and GCC 13.3.0 (`-O2`). See [results.md](results.md) for the method and how to run the benchmarks.
+Measured on 2026-12-28 (smaller ranges and single numbers on 2026-12-26) in a Linux virtual machine on an AMD Ryzen 5 5600G, with Python 3.12.3, Node.js 24.24.0 and GCC 13.3.0 (`-O2`). See [results.md](results.md) for the method and how to run the benchmarks.

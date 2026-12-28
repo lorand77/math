@@ -76,7 +76,7 @@ __attribute__((noinline)) num *divisors(num n, size_t *count) {
 }
 
 int main(int argc, char **argv) {
-    num N = argc > 1 ? (num)strtoull(argv[1], NULL, 10) : 1000000;
+    num N = argc > 1 ? (num)strtoull(argv[1], NULL, 10) : 2000000;
 
     uint64_t total = 0;
     struct timespec start, end;

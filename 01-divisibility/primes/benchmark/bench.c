@@ -38,7 +38,7 @@ uint32_t *primes_up_to(size_t N, size_t *count) {
 }
 
 int main(int argc, char **argv) {
-    size_t N = argc > 1 ? strtoull(argv[1], NULL, 10) : 100000000;
+    size_t N = argc > 1 ? strtoull(argv[1], NULL, 10) : 150000000;
     if (N > UINT32_MAX) {
         fprintf(stderr, "N must be below 2^32\n");
         return 1;

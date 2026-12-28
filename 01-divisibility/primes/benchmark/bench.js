@@ -20,7 +20,7 @@ function primesUpTo(N) {
 }
 
 if (require.main === module) {
-  const N = Number(process.argv[2] ?? 100_000_000);
+  const N = Number(process.argv[2] ?? 150_000_000);
 
   const start = performance.now();
   const primes = primesUpTo(N);
